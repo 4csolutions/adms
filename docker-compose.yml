@@ -42,7 +42,7 @@ services:
         condition: service_completed_successfully
     environment:
       DATABASE_URL: postgresql://adms:adms@postgres:5432/adms
-      PORT: 8080
+      PORT: 8003
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_SESSION_COOKIE_NAME: adms_admin
       ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL}
@@ -53,7 +53,7 @@ services:
       # TRUST_PROXY_HOPS in .env.example.
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
     ports:
-      - "8080:8080"
+      - "8003:80"
     healthcheck:
       # No curl/wget guaranteed in the image - Node 20's global fetch avoids
       # depending on what's actually installed in the base image.
